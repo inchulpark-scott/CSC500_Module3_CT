@@ -1,0 +1,16 @@
+START
+ 
+DISPLAY "Total Meal Cost Calculator"
+ 
+PROMPT user to enter food charge
+STORE value in food_charge
+ 
+CALCULATE tip = food_charge * 0.18
+CALCULATE sales_tax = food_charge * 0.07
+CALCULATE total = food_charge + tip + tax
+ 
+DISPLAY tip
+DISPLAY sales_tax
+DISPLAY total
+ 
+END

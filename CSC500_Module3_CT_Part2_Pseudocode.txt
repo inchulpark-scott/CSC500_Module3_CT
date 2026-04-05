@@ -1,0 +1,37 @@
+
+START
+
+DISPLAY "24-Hour Clock Alarm Calculator"
+
+PROMPT user to enter current time (0-23)
+STORE value in current_time
+
+PROMPT user to enter hours to wait
+STORE value in wait_hours
+
+CALCULATE alarm_time = (current_time + wait_hours) MOD 24
+
+DISPLAY "Alarm time in 24-hour format:", alarm_time
+
+// Convert to 12-hour format (AM/PM)
+
+IF alarm_time == 0 THEN
+    SET display_time = 12
+    SET period = "AM"
+
+ELSE IF alarm_time < 12 THEN
+    SET display_time = alarm_time
+    SET period = "AM"
+
+ELSE IF alarm_time == 12 THEN
+    SET display_time = 12
+    SET period = "PM"
+
+ELSE
+    SET display_time = alarm_time - 12
+    SET period = "PM"
+END IF
+
+DISPLAY "Alarm time in 12-hour format:", display_time, period
+
+END
